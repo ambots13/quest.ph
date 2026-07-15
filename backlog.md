@@ -1,0 +1,6 @@
+- search should only search for client only or freelance only
+- application list and already working on needs clear defenition or statuses (needs best practice and UI/UX expertice, please look for online references on popular freelance sites)
+- Implement CI/CD Pipeline (GitLab CI/CD): Automate build, test, and deployment processes for both frontend and backend.
+- Bug: Cancel application doesn't work. [x] Done
+- Bug: Chat input does not refocus after sending a message (pressing Enter) on web.
+- Enhancement: Improve "Payment Details" flow for freelancers. Currently, if a client tries to release funds and the freelancer has no details, the client gets an error. Need to prompt freelancers to set up payment details earlier or notify them when a payment fails due to missing details.

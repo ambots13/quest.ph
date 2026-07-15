@@ -1,0 +1,58 @@
+{
+  "name": "quest.ph-flutter-app",
+  "root": "apps/quest.ph-flutter-app",
+  "sourceRoot": "apps/quest.ph-flutter-app/lib",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "flutter build web",
+        "cwd": "apps/quest.ph-flutter-app"
+      }
+    },
+    "build-apk": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "flutter build apk --release",
+        "cwd": "apps/quest.ph-flutter-app"
+      }
+    },
+    "build-appbundle": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "flutter build appbundle --release",
+        "cwd": "apps/quest.ph-flutter-app"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "flutter run -d chrome",
+        "cwd": "apps/quest.ph-flutter-app"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "flutter analyze",
+        "cwd": "apps/quest.ph-flutter-app"
+      }
+    },
+    "pub-get": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "flutter pub get",
+        "cwd": "apps/quest.ph-flutter-app"
+      }
+    },
+    "deploy-firestore-rules": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "firebase deploy --only firestore:rules",
+        "cwd": "apps/quest.ph-flutter-app"
+      }
+    }
+  },
+  "tags": []
+}

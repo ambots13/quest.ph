@@ -1,0 +1,7 @@
+{  "firestore": {
+    "database": "(default)",
+    "location": "asia-southeast1",
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "hosting": {"public":"build/web","ignore":["firebase.json","**/.*","**/node_modules/**"],"rewrites":[{"source":"**","destination":"/index.html"}]},"flutter":{"platforms":{"android":{"default":{"projectId":"quest.ph-app","appId":"1:342229165224:android:4c31c83d5caf10ca844e9d","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"quest.ph-app","configurations":{"android":"1:342229165224:android:4c31c83d5caf10ca844e9d","ios":"1:342229165224:ios:1771d38e3f1c964c844e9d","web":"1:342229165224:web:90e19aaaef906225844e9d"}}}}}}

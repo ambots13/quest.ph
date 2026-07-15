@@ -1,0 +1,10 @@
+.git
+.gitignore
+node_modules
+dist
+tmp
+.nx
+.vscode
+apps/quest.ph-flutter-app/build
+apps/quest.ph-flutter-app/.dart_tool
+apps/quest.ph-flutter-app/.pub

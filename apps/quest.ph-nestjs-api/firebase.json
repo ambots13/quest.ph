@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "source": ".",
+    "runtime": "nodejs18",
+    "region": "asia-southeast1",
+    "predeploy": [
+      "npm run build"
+    ]
+  }
+}

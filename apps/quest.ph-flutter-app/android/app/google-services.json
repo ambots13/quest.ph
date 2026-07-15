@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "365339645761",
+    "project_id": "quest-ph",
+    "storage_bucket": "quest-ph.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:365339645761:android:7aa8587143643e718ab3c0",
+        "android_client_info": {
+          "package_name": "com.example.quest.ph_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "365339645761-gl0jisjvip80ou8flae21onotprd5p16.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "YOUR_API_KEY_HERE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "365339645761-gl0jisjvip80ou8flae21onotprd5p16.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

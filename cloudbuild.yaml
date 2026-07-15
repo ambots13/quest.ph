@@ -1,0 +1,5 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/quest-ph/quest-ph-backend', '-f', 'apps/quest.ph-nestjs-api/Dockerfile', '.']
+images:
+  - 'gcr.io/quest-ph/quest-ph-backend'

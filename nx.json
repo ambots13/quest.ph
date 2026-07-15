@@ -1,0 +1,191 @@
+{
+  "extends": "@nrwl/workspace/presets/core.json",
+  "version": 2,
+  "npmScope": "quest.ph-app",
+  "installation": {
+    "version": "14.5.8",
+    "packageManager": "npm",
+    "nxCloud": {
+      "url": "https://cloud.nx.app"
+    }
+  },
+  "tasksRunnerOptions": {
+    "default": {
+      "runner": "@nrwl/workspace/tasks-runners/default",
+      "options": {
+        "cacheableOperations": ["build", "lint", "test", "e2e"]
+      }
+    }
+  },
+  "projects": {
+    "quest.ph-flutter-app": {
+      "root": "apps/quest.ph-flutter-app",
+      "sourceRoot": "apps/quest.ph-flutter-app/lib",
+      "projectType": "application",
+      "targets": {
+        "serve": {
+          "executor": "nx:run-commands",
+          "options": {
+            "command": "flutter run -d chrome --dart-define=BASE_URL=http://127.0.0.1:3000 --dart-define=DEV_MODE=true",
+            "cwd": "apps/quest.ph-flutter-app"
+          }
+        },
+        "serve:prod": {
+          "executor": "nx:run-commands",
+          "options": {
+            "command": "flutter run -d chrome --dart-define=BASE_URL=https://quest-ph-backend-365339645761.asia-southeast1.run.app",
+            "cwd": "apps/quest.ph-flutter-app"
+          }
+        },
+        "build": {
+          "executor": "nx:run-commands",
+          "options": {
+            "command": "flutter build web",
+            "cwd": "apps/quest.ph-flutter-app"
+          }
+        },
+        "deploy": {
+          "executor": "nx:run-commands",
+          "options": {
+            "commands": [
+              "flutter build web --dart-define=BASE_URL=https://quest-ph-backend-365339645761.asia-southeast1.run.app",
+              "firebase deploy --only hosting"
+            ],
+            "parallel": false,
+            "cwd": "apps/quest.ph-flutter-app"
+          }
+        },
+        "lint": {
+          "executor": "nx:run-commands",
+          "options": {
+            "command": "flutter analyze",
+            "cwd": "apps/quest.ph-flutter-app"
+          }
+        },
+        "build-apk": {
+          "executor": "nx:run-commands",
+          "options": {
+            "command": "flutter build apk --release",
+            "cwd": "apps/quest.ph-flutter-app"
+          }
+        },
+        "build-appbundle": {
+          "executor": "nx:run-commands",
+          "options": {
+            "command": "flutter build appbundle --release",
+            "cwd": "apps/quest.ph-flutter-app"
+          }
+        },
+        "pub-get": {
+          "executor": "nx:run-commands",
+          "options": {
+            "command": "flutter pub get",
+            "cwd": "apps/quest.ph-flutter-app"
+          }
+        },
+        "clean": {
+          "executor": "nx:run-commands",
+          "options": {
+            "command": "flutter clean",
+            "cwd": "apps/quest.ph-flutter-app"
+          }
+        },
+        "deploy-rules": {
+          "executor": "nx:run-commands",
+          "options": {
+            "command": "firebase deploy --only firestore:rules --project quest-ph",
+            "cwd": "apps/quest.ph-flutter-app"
+          }
+        }
+      }
+    },
+    "quest.ph-nestjs-api": {
+      "root": "apps/quest.ph-nestjs-api",
+      "sourceRoot": "apps/quest.ph-nestjs-api/src/",
+      "projectType": "application",
+      "targets": {
+        "build": {
+          "executor": "@nrwl/node:webpack",
+          "outputs": ["{options.outputPath}"],
+          "options": {
+            "outputPath": "dist/apps/quest.ph-nestjs-api",
+            "main": "apps/quest.ph-nestjs-api/src/main.ts",
+            "tsConfig": "apps/quest.ph-nestjs-api/tsconfig.app.json",
+            "assets": ["apps/quest.ph-nestjs-api/src/assets"]
+          },
+          "configurations": {
+            "production": {
+              "optimization": true,
+              "extractLicenses": true,
+              "inspect": false,
+              "fileReplacements": [
+                {
+                  "replace": "apps/quest.ph-nestjs-api/src/environments/environment.ts",
+                  "with": "apps/quest.ph-nestjs-api/src/environments/environment.prod.ts"
+                }
+              ]
+            }
+          }
+        },
+        "serve": {
+          "executor": "@nrwl/node:node",
+          "options": {
+            "buildTarget": "quest.ph-nestjs-api:build"
+          }
+        },
+        "lint": {
+          "executor": "@nrwl/linter:eslint",
+          "outputs": ["{options.outputFile}"],
+          "options": {
+            "lintFilePatterns": ["apps/quest.ph-nestjs-api/**/*.ts"]
+          }
+        },
+        "test": {
+          "executor": "@nrwl/jest:jest",
+          "outputs": ["coverage/apps/quest.ph-nestjs-api"],
+          "options": {
+            "jestConfig": "apps/quest.ph-nestjs-api/jest.config.ts",
+            "passWithNoTests": true
+          }
+        },
+        "deploy": {
+          "executor": "@nrwl/workspace:run-commands",
+          "options": {
+            "commands": [
+              "docker build -t quest-ph-backend -f apps/quest.ph-nestjs-api/Dockerfile .",
+              "docker tag quest-ph-backend gcr.io/quest-ph/quest-ph-backend",
+              "docker push gcr.io/quest-ph/quest-ph-backend",
+              "gcloud run deploy quest-ph-backend --image gcr.io/quest-ph/quest-ph-backend --platform managed --region asia-southeast1"
+            ],
+            "parallel": false
+          }
+        },
+        "tofu-init": {
+          "executor": "nx:run-commands",
+          "options": {
+            "command": "tofu init",
+            "cwd": "apps/quest.ph-nestjs-api/opentofu"
+          }
+        },
+        "tofu-apply": {
+          "executor": "nx:run-commands",
+          "options": {
+            "command": "tofu apply -auto-approve",
+            "cwd": "apps/quest.ph-nestjs-api/opentofu"
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "defaultCollection": "@nrwl/nest"
+  },
+  "targetDependencies": {
+    "build": [
+      {
+        "target": "build",
+        "projects": "dependencies"
+      }
+    ]
+  }
+}
